@@ -26,3 +26,20 @@ btnMakeBlue.onclick = function makeBlue() {
 // // function makePurple() {
 // //   document.body.style.backgroundColor = "purple";
 // // }
+
+// Another option of making the backgroundColor change
+document
+  .getElementById("btn-make-green")
+  .addEventListener("click", function makeGreen() {
+    document.body.style.backgroundColor = "green";
+  });
+// document.getElementById("btn-make-green").addEventListener('event type', handler);
+// exercise
+document.getElementById("btn-make-gray").addEventListener("click", function () {
+  document.body.style.backgroundColor = "gray";
+});
+
+// exercise - 2
+document.getElementById("btn-make-gold").addEventListener("click", function () {
+  document.body.style.backgroundColor = "gold";
+});

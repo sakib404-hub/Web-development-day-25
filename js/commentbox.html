@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comment Box</title>
+    <style>
+      .comment {
+        border: 2px solid lightcyan;
+        background-color: aliceblue;
+        margin: 10px;
+        padding: 10px;
+        font-size: 20px;
+        border-radius: 10px;
+      }
+      .post {
+        border: 2px solid lightcyan;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+      .btn-post {
+        background-color: lightcyan;
+        font-weight: 700;
+        padding: 10px 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My Awesomew Comment Box write what is in your mind</h1>
+    <section>
+      <h3>Write All the comments Here</h3>
+      <div id="comment-container">
+        <p class="comment">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto
+          consequuntur alias, sint enim tenetur saepe reiciendis, incidunt ab
+          quisquam ratione deleniti ipsa sunt quibusdam esse. Quas deserunt
+          eveniet saepe accusamus!
+        </p>
+        <p class="comment">
+          Quidem sed ab itaque totam ipsa ullam rem error laboriosam aspernatur
+          quia nobis sint amet eligendi dolorem, doloribus molestiae minima
+          pariatur obcaecati deserunt velit consequatur recusandae? Fugiat enim
+          inventore ea.
+        </p>
+        <p class="comment">
+          Repellat, ratione blanditiis totam inventore illum at quos culpa,
+          eligendi hic nostrum assumenda magnam sequi quae voluptates, ex maxime
+          suscipit quasi natus quisquam cum. Ipsa rem dicta laboriosam expedita
+          iusto!
+        </p>
+      </div>
+      <form action="">
+        <label for="commet">
+          <textarea
+            name="comment"
+            id="comment"
+            placeholder="Enter Your Comment Here"
+            cols="50"
+            rows="10"
+            class="post"
+          ></textarea>
+        </label>
+        <br />
+        <button type="button" class="post btn-post" id="btn-post">Post</button>
+      </form>
+    </section>
+    <script>
+      // step number one : event handler to the button
+      document
+        .getElementById("btn-post")
+        .addEventListener("click", function () {
+          // step -2 :  get the text written in the comment text area
+          const com = document.getElementById("comment");
+          // console.log(com.value);
+          const newComment = com.value;
+          console.log(newComment);
+
+          // step - 3 : get the parent node where it will be published
+          const commentContainer = document.getElementById("comment-container");
+          console.log(commentContainer);
+
+          // step - 4 : create a comment peragraph and set the innertext
+          const commentElement = document.createElement("p");
+          commentElement.classList.add("comment");
+          commentElement.innerText = newComment;
+          //  step -5 : appending the child element
+          commentContainer.appendChild(commentElement);
+          // step - 6 : clean the textbox HTMLTextAreaElement
+          comment.value = "";
+        });
+    </script>
+  </body>
+</html>

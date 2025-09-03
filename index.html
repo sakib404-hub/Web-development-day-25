@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="style/style.css" />
   </head>
   <body>
-    <section>
-      <!-- ONCLICK EVENT  -->
+    <section class="display">
+      <!-- ONCLICK EVENT  option 1 event handeler-->
       <h1>Dom Event</h1>
       <button onclick="console.log(4)">Click me</button>
       <!-- When Writing string it should be in single coutation  -->
@@ -19,6 +19,14 @@
       <label for="name">
         <input type="text" placeholder="username" id="name" name="name" />
       </label>
+    </section>
+    <!-- option - 2 for click handler  -->
+    <section>
+      <button onclick="makeYellow()">Make yellow</button>
+      <button onclick="makeLightGreen()">Make lightGreen</button>
+      <!-- Adding Event Handler with fetching the the element and manipulate it  -->
+      <button id="btn-make-blue">make Blue</button>
+      <button onclick="makewhite()">Make White</button>
     </section>
     <script src="js/script.js"></script>
   </body>

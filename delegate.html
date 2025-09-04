@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delegate Event</title>
+  </head>
+  <body>
+    <h1>My Awesome list</h1>
+    <ol id="item-list">
+      <li class="item">My Awesome Item - 1</li>
+      <li class="item">My Awesome Item - 2</li>
+      <li class="item">My Awesome Item - 3</li>
+      <li class="item">My Awesome Item - 4</li>
+      <li class="item">My Awesome Item - 5</li>
+      <li class="item">My Awesome Item - 6</li>
+    </ol>
+    <button id="btn-add">Add new Item</button>
+    <script>
+      //   const liCollection = document.getElementsByClassName("item");
+      //   //   console.log(liCollection);
+      //   for (let li of liCollection) {
+      //     // console.log(li);
+      //     li.addEventListener("click", function (event) {
+      //       event.target.parentNode.removeChild(event.target);
+      //     });
+      //   }
+
+      // adding event handler to the parent
+      document
+        .getElementById("item-list")
+        .addEventListener("click", function (event) {
+          console.log("Event target!");
+          event.target.parentNode.removeChild(event.target);
+        });
+      document.getElementById("btn-add").addEventListener("click", function () {
+        // first we need to get the parent
+        let ol = document.getElementById("item-list");
+        // now we will be creating the element
+        let newItem = document.createElement("li");
+        newItem.classList.add("item");
+        newItem.innerText = "This is the new element";
+        //now we will be adding the item to the parent container or the list
+        ol.appendChild(newItem);
+      });
+    </script>
+  </body>
+</html>

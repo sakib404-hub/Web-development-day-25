@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="secret-info">My Secret Information</h1>
+    <label for="input-delete">
+      <input
+        type="text"
+        name="input-delete"
+        id="input-delete"
+        placeholder="write delete"
+      />
+    </label>
+    <button id="btn-delete" disabled>Delete</button>
+    <script>
+      document
+        .getElementById("input-delete")
+        .addEventListener("keyup", function (event) {
+          //   console.log("User is typing");
+          const text = event.target.value;
+          const btnDelete = document.getElementById("btn-delete");
+          //   console.log("User is typing : ", text);
+          if (text === "delete") {
+            // console.log("delete typed");
+            btnDelete.removeAttribute("disabled");
+            const secretInfo = document.getElementById("secret-info");
+            secretInfo.style.display = "none";
+          } else {
+            // console.log("Something else");
+            btnDelete.setAttribute("disabled", true);
+            const secretInfo = document.getElementById("secret-info");
+            secretInfo.style.display = "block";
+          }
+        });
+    </script>
+  </body>
+</html>

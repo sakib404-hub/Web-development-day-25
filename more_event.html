@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>More Event of the Event Handler</title>
+  </head>
+  <body>
+    <button id="btn-mouse">Micky Mouse minnie</button>
+    <br />
+    <br />
+    <label for="username">
+      <input
+        type="text"
+        name="username"
+        id="username"
+        placeholder="enter your username"
+      />
+    </label>
+    <br />
+    <br />
+    <label for="email">
+      <input
+        type="email"
+        name="email"
+        id="email"
+        placeholder="sakib230@gmail.com"
+      />
+    </label>
+    <script>
+      //Mouse Enter Button
+      document
+        .getElementById("btn-mouse")
+        .addEventListener("mouseenter", function () {
+          console.log("the event is triggered!");
+        });
+      // Mouse Move Event
+      document
+        .getElementById("btn-mouse")
+        .addEventListener("mousemove", function () {
+          console.log("the event is triggered!");
+        });
+      //Mouse Out
+      document
+        .getElementById("btn-mouse")
+        .addEventListener("mouseout", function () {
+          console.log("the event is triggered!");
+        });
+      //What will it be doing when the input box is in focus
+      document
+        .getElementById("username")
+        .addEventListener("focus", function () {
+          console.log("User about to write");
+        });
+      //What will it be doing when the input box is in focus
+      document.getElementById("email").addEventListener("focus", function () {
+        console.log("User goiging to write down the email");
+      });
+
+      //After the focus from the username section is removed
+      document.getElementById("username").addEventListener("blur", function () {
+        console.log("User Done Writting Username");
+      });
+      //After the focus on the email is removed
+      document.getElementById("email").addEventListener("blur", function () {
+        console.log("User Done Writting Email");
+      });
+
+      //Checks wheather its typing or not typing
+      document
+        .getElementById("username")
+        .addEventListener("keydown", function (event) {
+          //to get which button we are actually pressing
+          console.log("typing", event);
+          //now we will be trying to get the value of the input box
+          console.log("typing", event.target.value);
+        });
+      document.getElementById("email").addEventListener("keydown", function () {
+        console.log("Typing the email-");
+      });
+    </script>
+  </body>
+</html>
